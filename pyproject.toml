@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts_webui_extension.musicgen"
+version = "0.1.0"
+description = "MusicGen generates music from text, optionally following a melody, with Facebook's Audiocraft models (and AudioGen for sound effects)"
+authors = [
+    {name = "rsxdalv"}
+]
+requires-python = ">=3.7"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "tts-webui.audiocraft>=1.4.0a2",
+    "spacy>=3.7.6",
+    "numpy<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/rsxdalv/tts_webui_extension.musicgen"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"tts_webui_extension.musicgen" = ["ui/*.json", "ui/*.js"]
+
+[tool.setuptools.packages.find]
+# This will find all namespace packages automatically
+namespaces = true

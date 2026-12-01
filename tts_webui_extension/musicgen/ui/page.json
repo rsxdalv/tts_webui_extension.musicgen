@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "id": "musicgen-tts",
+  "title": "Musicgen",
+  "state": {
+    "seed": 0,
+    "use_random_seed": true,
+    "text": "lofi hip hop beats to relax/study to",
+    "melody": "",
+    "model_name": "facebook/musicgen-small",
+    "duration": 1,
+    "topk": 250,
+    "topp": 0,
+    "temperature": 1,
+    "cfg_coef": 3,
+    "use_multi_band_diffusion": false
+  },
+  "history": "musicgen-tts",
+  "data": {},
+  "calls": {
+    "ext": [
+      "generate"
+    ],
+    "host": [
+      "state.reset"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "grid w-full grid-cols-1 gap-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex w-full justify-center gap-x-6"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "TextArea",
+                    "props": {
+                      "bind": "text",
+                      "label": "Text",
+                      "rows": 4
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell flex flex-col gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Select",
+                        "props": {
+                          "bind": "model_name",
+                          "label": "Model",
+                          "options": [
+                            {
+                              "value": "facebook/musicgen-small",
+                              "label": "Small"
+                            },
+                            {
+                              "value": "facebook/musicgen-medium",
+                              "label": "Medium"
+                            },
+                            {
+                              "value": "facebook/musicgen-large",
+                              "label": "Large"
+                            },
+                            {
+                              "value": "facebook/musicgen-melody",
+                              "label": "Medium · melody"
+                            },
+                            {
+                              "value": "facebook/musicgen-melody-large",
+                              "label": "Large · melody"
+                            },
+                            {
+                              "value": "facebook/musicgen-stereo-small",
+                              "label": "Small · stereo"
+                            },
+                            {
+                              "value": "facebook/musicgen-stereo-medium",
+                              "label": "Medium · stereo"
+                            },
+                            {
+                              "value": "facebook/musicgen-stereo-large",
+                              "label": "Large · stereo"
+                            },
+                            {
+                              "value": "facebook/musicgen-stereo-melody",
+                              "label": "Medium · stereo · melody"
+                            },
+                            {
+                              "value": "facebook/musicgen-stereo-melody-large",
+                              "label": "Large · stereo · melody"
+                            },
+                            {
+                              "value": "facebook/audiogen-medium",
+                              "label": "Audiogen (sound effects)"
+                            }
+                          ],
+                          "info": "Melody models take the audio below as the tune to follow."
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FileInput",
+                    "props": {
+                      "bind": "melody",
+                      "label": "Melody"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-4"
+                },
+                "children": [
+                  {
+                    "type": "Slider",
+                    "props": {
+                      "bind": "duration",
+                      "label": "Duration",
+                      "min": 0.5,
+                      "max": 360,
+                      "step": 0.5,
+                      "decimals": 1
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "grid grid-cols-4 gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "topk",
+                          "label": "Top-K",
+                          "min": 0,
+                          "max": 250,
+                          "step": 1,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "topp",
+                          "label": "Top-P",
+                          "min": 0,
+                          "max": 1.5,
+                          "step": 0.01,
+                          "decimals": 2,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "temperature",
+                          "label": "Temperature",
+                          "min": 0,
+                          "max": 1.5,
+                          "step": 0.01,
+                          "decimals": 2,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "cfg_coef",
+                          "label": "CFG Coefficient",
+                          "min": 0,
+                          "max": 10,
+                          "step": 0.1,
+                          "decimals": 1,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Toggle",
+                    "props": {
+                      "bind": "use_multi_band_diffusion",
+                      "label": "Use Multi Band Diffusion (High VRAM Usage)",
+                      "info": "Multi Band Diffusion is facebook/multiband-diffusion on Hugging Face."
+                    }
+                  },
+                  {
+                    "type": "SeedInput",
+                    "props": {
+                      "bind": "seed",
+                      "randomBind": "use_random_seed"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "onClick": {
+                        "call": "host:state.reset"
+                      }
+                    },
+                    "children": [
+                      "Reset Parameters"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "Musicgen Output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToMusicgen"
+              ],
+              "labelKey": "text"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
