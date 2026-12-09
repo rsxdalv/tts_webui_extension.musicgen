@@ -1,15 +1,15 @@
-"""Run audiocraft on PyTorch's own attention when xformers cannot be used.
+"""Run audiocraft without a usable xformers, on PyTorch's scaled_dot_product_attention.
 
-audiocraft's `StreamingMultiheadAttention` calls `_verify_xformers_memory_efficient_compat()` whenever a checkpoint says
-`memory_efficient`, and `load_lm_model` then switches the backend to "xformers". On machines where `xformers.ops` does not
-import (xformers needs `mslk`, which can be an empty placeholder), every model fails to build with "xformers is not installed".
-audiocraft already has a "torch" backend (F.scaled_dot_product_attention) with the same weights layout, so when the xformers ops
-really fail to import we turn the check into a no-op and keep the backend on "torch". A machine where xformers works is untouched.
+Where `xformers.ops` does not import fully (it needs `mslk`, which can be an empty placeholder), every audiocraft model fails to
+build with "xformers is not installed". audiocraft's own "torch" backend is not a full substitute: it turns ANY attention mask into
+plain causal attention, which silently breaks MAGNeT (its later stages use a non-causal, local mask). So audiocraft keeps its
+xformers code path here, and only the few xformers functions it calls are supplied by PyTorch, mask included.
+A machine where xformers works is untouched.
 """
 
 
 def use_torch_attention_if_xformers_missing() -> bool:
-    """Returns True when the torch backend was forced."""
+    """Returns True when the PyTorch stand-ins were put in."""
     try:
         from xformers.ops import memory_efficient_attention, LowerTriangularMask  # noqa: F401
 
@@ -17,29 +17,30 @@ def use_torch_attention_if_xformers_missing() -> bool:
     except Exception:  # ImportError, or an OSError from a broken binary
         pass
 
+    import types
+
+    import torch
+    import xformers.ops as xops
     import audiocraft.modules.transformer as transformer
 
     if getattr(transformer, "_tts_webui_torch_attention", False):
         return True
+
+    class LowerTriangularMask:
+        """Stands for "causal", as xformers' class of the same name does."""
+
+    def memory_efficient_attention(q, k, v, attn_mask=None, p=0.0):
+        # xformers' layout is (batch, time, heads, dim); a tensor mask is an additive bias, as in PyTorch.
+        q, k, v = (x.transpose(1, 2) for x in (q, k, v))
+        causal = isinstance(attn_mask, LowerTriangularMask)
+        out = torch.nn.functional.scaled_dot_product_attention(
+            q, k, v, attn_mask=None if causal else attn_mask, is_causal=causal, dropout_p=p
+        )
+        return out.transpose(1, 2)
+
+    xops.LowerTriangularMask = LowerTriangularMask  # audiocraft imports it from there when it builds a mask
+    transformer.ops = types.SimpleNamespace(memory_efficient_attention=memory_efficient_attention, unbind=torch.unbind)
     transformer._verify_xformers_memory_efficient_compat = lambda: None
-    transformer.set_efficient_attention_backend = lambda backend="torch": setattr(
-        transformer, "_efficient_attention_backend", "torch"
-    )
-    transformer._efficient_attention_backend = "torch"
-
-    # `_get_mask` still does `from xformers.ops import LowerTriangularMask` and only needs a non-None marker: the torch backend
-    # turns "mask is not None" into `is_causal=True`. Give it one when xformers.ops lacks the class.
-    try:
-        import xformers.ops as xops
-
-        if not hasattr(xops, "LowerTriangularMask"):
-
-            class LowerTriangularMask:  # marker only, never applied as a bias
-                pass
-
-            xops.LowerTriangularMask = LowerTriangularMask
-    except Exception:
-        pass
     transformer._tts_webui_torch_attention = True
-    print("NOTICE: xformers is not usable here; audiocraft uses PyTorch attention (scaled_dot_product_attention).")
+    print("NOTICE: xformers is not usable here; audiocraft attention runs on PyTorch (scaled_dot_product_attention).")
     return True
