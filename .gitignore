@@ -18,3 +18,8 @@ ENV/
 .idea/
 *.swp
 *.swo
+
+# Converted checkpoints (weights are never committed)
+converted/
+*.safetensors
+*.bin

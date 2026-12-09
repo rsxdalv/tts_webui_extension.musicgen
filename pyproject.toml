@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tts_webui_extension.musicgen"
-version = "0.1.3"
+version = "0.1.4"
 description = "MusicGen generates music from text, optionally following a melody, with Facebook's Audiocraft models (and AudioGen for sound effects)"
 authors = [
     {name = "rsxdalv"}
@@ -19,6 +19,7 @@ dependencies = [
     "tts-webui.audiocraft>=1.4.0a2",
     "spacy>=3.7.6",
     "numpy<2",
+    "safetensors",
 ]
 
 [project.urls]

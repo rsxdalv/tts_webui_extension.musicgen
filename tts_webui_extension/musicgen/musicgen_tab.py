@@ -65,8 +65,10 @@ def load_model(version):
     from audiocraft.models.musicgen import MusicGen
     from audiocraft.models.audiogen import AudioGen
     from .torch_attention import use_torch_attention_if_xformers_missing
+    from .safetensors_loading import install as prefer_safetensors
 
     use_torch_attention_if_xformers_missing()
+    prefer_safetensors()  # rsxdalv/<model>-safetensors when it exists, else audiocraft's own .bin loading
 
     if version == "facebook/audiogen-medium":
         return AudioGen.get_pretrained(version)
