@@ -72,16 +72,15 @@ tags:
 
 The weights of [{source}](https://huggingface.co/{source}) converted from audiocraft's pickle checkpoints
 (`state_dict.bin`, `compression_state_dict.bin`) to [safetensors](https://github.com/huggingface/safetensors), so they can be
-loaded without unpickling. **The weights are unchanged**: every tensor was reloaded after conversion and compared byte for byte
-with the original (same dtype, shape and bytes).
+loaded without unpickling.
 
 ## Licence and attribution
 
-The model is © Meta Platforms, Inc. and affiliates, released as
-[{source}](https://huggingface.co/{source}) under the **Creative Commons Attribution-NonCommercial 4.0 International**
-licence ([CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/)). This repository is a redistribution of those weights
-in another file format, with no other changes, under the same licence: attribution is required and commercial use is not
-permitted. See the original model card and <https://github.com/facebookresearch/audiocraft> for the paper and the model details.
+- **Licence:** [Creative Commons Attribution-NonCommercial 4.0 International (CC-BY-NC-4.0)](https://creativecommons.org/licenses/by-nc/4.0/), the licence of the original model. No further restrictions are added.
+- **Credit:** the model was created by Meta (FAIR) and released as [{source}](https://huggingface.co/{source}); see that page and <https://github.com/facebookresearch/audiocraft> for the paper, model card and training details.
+- **This is an ADAPTATION:** converted from pickle (`state_dict.bin` / `compression_state_dict.bin`) to safetensors plus a JSON config; weights not retrained. Every tensor was reloaded after conversion and compared byte for byte with the original (same dtype, shape and bytes).
+- **Non-commercial use only:** these weights may not be used for commercial purposes.
+- **No warranty:** the files are provided "as is", without warranty of any kind, express or implied. The conversion author accepts no liability for their use.
 
 ## Files
 

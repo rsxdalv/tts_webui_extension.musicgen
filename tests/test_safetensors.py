@@ -203,6 +203,8 @@ def test_script_converts_local_dir_without_uploading(tmp_path, monkeypatch):
     ]
     readme = (out / "README.md").read_text()
     assert "license: cc-by-nc-4.0" in readme and "rsxdalv/mymodel-safetensors" in readme
+    for needle in ("https://creativecommons.org/licenses/by-nc/4.0/", "ADAPTATION", "weights not retrained", "Non-commercial", "No warranty"):
+        assert needle in readme
     ckpt.assert_identical(pkg, ckpt.load_checkpoint(out / "state_dict.safetensors", out / "state_dict.json"))
 
 
