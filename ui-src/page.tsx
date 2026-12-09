@@ -32,7 +32,7 @@ const models = [
   ["facebook/musicgen-stereo-large", "Large · stereo"],
   ["facebook/musicgen-stereo-melody", "Medium · stereo · melody"],
   ["facebook/musicgen-stereo-melody-large", "Large · stereo · melody"],
-  ["facebook/audiogen-medium", "Audiogen (sound effects)"],
+  ["facebook/audiogen-medium", "Audiogen (sound effects, non-commercial)"],
 ] as const;
 
 export default (
@@ -59,7 +59,7 @@ export default (
         <div className="flex w-1/2 flex-col gap-y-2">
           <TextArea bind="text" label="Text" rows={4} />
           <div className="cell flex flex-col gap-4">
-            <Select bind="model_name" label="Model" options={models.map(([value, label]) => ({ value, label }))} info="Melody models take the audio below as the tune to follow." />
+            <Select bind="model_name" label="Model" options={models.map(([value, label]) => ({ value, label }))} info="Melody models take the audio below as the tune to follow. Weights are CC BY-NC 4.0: non-commercial use only." />
           </div>
           <FileInput bind="melody" label="Melody" />
         </div>

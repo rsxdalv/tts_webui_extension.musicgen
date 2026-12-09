@@ -109,10 +109,10 @@
                             },
                             {
                               "value": "facebook/audiogen-medium",
-                              "label": "Audiogen (sound effects)"
+                              "label": "Audiogen (sound effects, non-commercial)"
                             }
                           ],
-                          "info": "Melody models take the audio below as the tune to follow."
+                          "info": "Melody models take the audio below as the tune to follow. Weights are CC BY-NC 4.0: non-commercial use only."
                         }
                       }
                     ]

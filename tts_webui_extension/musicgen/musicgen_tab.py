@@ -64,6 +64,9 @@ def _decorator_musicgen_save_metadata(fn):
 def load_model(version):
     from audiocraft.models.musicgen import MusicGen
     from audiocraft.models.audiogen import AudioGen
+    from .torch_attention import use_torch_attention_if_xformers_missing
+
+    use_torch_attention_if_xformers_missing()
 
     if version == "facebook/audiogen-medium":
         return AudioGen.get_pretrained(version)
@@ -185,7 +188,7 @@ def musicgen_ui():
                     ("Medium", "facebook/musicgen-medium"),
                     ("Small", "facebook/musicgen-small"),
                     ("Large", "facebook/musicgen-large"),
-                    ("Audiogen", "facebook/audiogen-medium"),
+                    ("Audiogen (non-commercial)", "facebook/audiogen-medium"),
                     ("Melody Large", "facebook/musicgen-melody-large"),
                     ("Stereo Small", "facebook/musicgen-stereo-small"),
                     ("Stereo Medium", "facebook/musicgen-stereo-medium"),
